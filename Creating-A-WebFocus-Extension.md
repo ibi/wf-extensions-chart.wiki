@@ -1,4 +1,4 @@
-## Creating A WebFocus Chart Extension
+## Creating a WebFocus Chart Extension
 
 WebFocus now supports the ability to add new, custom chart types to its list of built in charts.  This guide walks through the structure of an extension and the steps necessary to create your own.  The guide uses the [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example) as a template to get started quickly.
 
@@ -26,8 +26,11 @@ The [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_b
 
 #### Building your own
 
-Creating an extension often involves cycles of writing, running then debugging code.  You can 
+Creating an extension often involves cycles of writing, running then debugging code.  You can do this in two ways:
 
-WebFocus's internal Chart Engine (the actual component of WebFocus that we're extending) lives in 'tdgchart-min.js', which is typically found in C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution.
+- Write your extension against WebFocus.  Begin writing your extension -> [install](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) it to WebFocus -> test & debug in WebFocus -> rewrite -> re-install, etc.  This works, but can be very slow & tedious.
 
-Begin by downloading a copy of the 'Simple Bar' extension example ([zip](https://github.com/ibi/wf-extensions-chart/blob/master/simple_bar%20example/simple_bar.zip?raw=true), [code](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example)).
+- Write your extension against the Chart Eengine inside WebFocus. WebFocus's internal Chart Engine (the actual component of WebFocus that we're extending) lives in 'tdgchart-min.js', which is typically found in C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution.  With a simple HTML template page that temporarily stands in for WebFocus, you can develop & debug your extension locally, with nothing to install or restart on each code change.  We'll use this method going forward.
+
+Begin by downloading a copy of the 'Simple Bar' extension example ([zip](https://github.com/ibi/wf-extensions-chart/blob/master/simple_bar%20example/simple_bar.zip?raw=true), [code](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example)).  Unzip it to C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution, so that 'local_development_template.html' and the 'com.ibi.simple_bar' folder are in the same folder as 'tdgchart-min.js'.  Then open local_development_template.html in your favorite browser.  You should see a simple HTML page with two bar charts.
+
