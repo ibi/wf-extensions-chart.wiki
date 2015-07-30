@@ -71,7 +71,7 @@ Config is easy: create a `config` object with all the info unique to your extens
 
 `config` is straightforward. Required properties are 'id', 'name', 'description' and 'renderCallback':
 
-	{
+	var config = {
 		id: 'com.ibi.simple_bar',     // string that uniquely identifies this extension
 		name: 'My Simple Bar Chart',  // colloquial name for your chart - might be used in some extension list UI
 		description: 'A sentence or two that describe the extension',  // description useful for a UI tooltip or similar
@@ -90,3 +90,6 @@ The last step: register your extension with the WebFocus extenion API.  Simply c
 
     tdgchart.extensionManager.register(config);
 
+#### Building your own extension
+
+hello
