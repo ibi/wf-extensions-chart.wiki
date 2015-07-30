@@ -46,7 +46,7 @@ The extension API provides 3 'entry points' that you can use as needed by defini
 
 - `preRenderCallback(config)`: (optional) Invoked each time your extension is to be rendered, as the *very first* step in the overall rendering process.  This is a good spot to examine and tweak / override any internal chart properties that will affect the subsequent render.
 
-- `renderCallback(config)`: (required) The workhorse - this is where you add all the code that will actually draw your chart.
+- `renderCallback(config)`: (required) The workhorse - this is where you add all the code that will actually draw your chart. `config` will contain key properties `width`, `height` (define the size of your chart in px), and `container` (a reference to the DOM node that you render into).  `container` will be either an HTML `DIV` element or an SVG `G` element, depending on your chosen configuration (more on that next).
 
 Each of the three entry point callbacks are passed a `config` object, which contains a bunch of useful properties: 
 
@@ -57,14 +57,32 @@ Each of the three entry point callbacks are passed a `config` object, which cont
       properties: the block of your extension's properties, as they've been set by the user
       modules: the 'modules' object from your extension's config, along with additional API methods
   
-      // Properties available during render callback:
+      // Properties available only during render callback:
       width: width of the container your extension renders into, in px
       height: height of the container your extension renders into, in px
-      containerIDPrefix:  the ID of the DOM container your extension renders into.  Prepend this to *all* IDs your extension generates, to ensure multiple copies of your extension work on one page.
+      containerIDPrefix: the ID of the DOM container your extension renders into.  Prepend this to *all* IDs your extension generates, to ensure multiple copies of your extension work on one page.
       container: DOM node for your extension to render into;
       rootContainer: DOM node containing the specific chart engine instance being rendered.
     }
 
-
 ##### Configuration
 
+Config is easy: create a `config` object with all the info unique to your extension, then tell the extension API about your extension by calling:
+
+    tdgchart.extensionManager.register(config);
+
+`config` is straightforward. Required properties are 'id', 'name', 'description' and 'renderCallback':
+
+	{
+		id: 'com.ibi.simple_bar',     // string that uniquely identifies this extension
+		name: 'My Simple Bar Chart',  // colloquial name for your chart - might be used in some extension list UI
+		description: 'A sentence or two that describe the extension',  // description useful for a UI tooltip or similar
+		initCallback: initCallback,  // Refers to your init callback fn (optional)
+		preRenderCallback: preRenderCallback,  // Refers to your preRender callback fn (optional)
+		renderCallback: renderCallback,  // Refers to your render fn (required)
+		resources:  {  // Additional external resources (CSS & JS) required by this extension (optional)
+			script: ['lib/d3.min.js'],
+			css: ['css/extension.css']
+		},
+		modules: // More on this later
+	}
