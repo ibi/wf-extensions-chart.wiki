@@ -46,7 +46,7 @@ The extension API provides 3 'entry points' that you can use as needed by defini
 
 - `preRenderCallback(config)`: (optional) Invoked each time your extension is to be rendered, as the *very first* step in the overall rendering process.  This is a good spot to examine and tweak / override any internal chart properties that will affect the subsequent render.
 
-- `renderCallback(config)`: (required) The workhorse - this is where you add all the code that will actually draw your chart. `config` will contain key properties `width`, `height` (define the size of your chart in px), and `container` (a reference to the DOM node that you render into).  `container` will be either an HTML `DIV` element or an SVG `G` element, depending on your chosen configuration (more on that next).
+- `renderCallback(config)`: (required) The workhorse - this is where you add all the code that will actually draw your chart. `config` will contain key properties `width`, `height` (define the size of your chart in px), and `container` (a reference to the DOM node that you render into).  `container` will be either an HTML `DIV` element or an SVG `G` element, depending on your chosen `containerType` extension configuration (see below).
 
 Each of the three entry point callbacks are passed a `config` object, which contains a bunch of useful properties: 
 
@@ -67,9 +67,7 @@ Each of the three entry point callbacks are passed a `config` object, which cont
 
 ##### Configuration
 
-Config is easy: create a `config` object with all the info unique to your extension, then tell the extension API about your extension by calling:
-
-    tdgchart.extensionManager.register(config);
+Config is easy: create a `config` object with all the info unique to your extension, then tell the extension API about your extension.
 
 `config` is straightforward. Required properties are 'id', 'name', 'description' and 'renderCallback':
 
@@ -77,6 +75,7 @@ Config is easy: create a `config` object with all the info unique to your extens
 		id: 'com.ibi.simple_bar',     // string that uniquely identifies this extension
 		name: 'My Simple Bar Chart',  // colloquial name for your chart - might be used in some extension list UI
 		description: 'A sentence or two that describe the extension',  // description useful for a UI tooltip or similar
+		containerType: 'svg',  // either 'html' or 'svg' (default)
 		initCallback: initCallback,  // Refers to your init callback fn (optional)
 		preRenderCallback: preRenderCallback,  // Refers to your preRender callback fn (optional)
 		renderCallback: renderCallback,  // Refers to your render fn (required)
@@ -86,3 +85,8 @@ Config is easy: create a `config` object with all the info unique to your extens
 		},
 		modules: // More on this later
 	}
+
+The last step: register your extension with the WebFocus extenion API.  Simply call:
+
+    tdgchart.extensionManager.register(config);
+
