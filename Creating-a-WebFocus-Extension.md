@@ -92,8 +92,24 @@ The last step: register your extension with the WebFocus extenion API.  Simply c
 
 #### Build your own
 
-The easiest way to build your own extension is to clone com.ibi.simple_bar, then rename it. Assume the new extension's ID is `com.foo.bar`:
+The easiest way to build your own extension is to clone the [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example) example, then tweak it. Assume the new extension's ID is `com.foo.bar`:
 
 - Rename root folder to `com.foo.bar`.  Rename `com.ibi.simple_bar.js` to `com.foo.bar.js`.
 
-- in `com.foo.bar.js`, delete the inner content of the three callback functions.
+- In `local_development_template.html`, change `extension_id to `com.foo.bar`, and optionally change `props` and `chart.data` to better match your extension's needs.
+
+- In `com.foo.bar.js`, delete the inner content of the three callback functions.
+
+- In `com.foo.bar.js`, change the entries for each property in `config` to match your extension's needs.
+
+- Add any external resources you need to `lib` & `css`, and load them by setting `config.resources` in `com.foo.bar.js`.
+
+- Implement `renderCallback` in `com.foo.bar.js` to draw your extension.
+
+#### Chart Data and Properties
+
+TBD
+
+#### Chart Extension Modules
+
+TBD
