@@ -10,7 +10,7 @@ The extension API includes 'modules'; blocks of features within WebFocus's chart
 
 WebFocus extensions live in the 'extensions' folder under the 'web_resource' folder of your WebFocus install.  This is typically C:\ibi\WebFOCUS82\config\web_resource\extensions.  See [Installing a WebFocus Extension](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) for details on installing an existing extension.
 
-#### Structure
+#### Extension Structure
 
 The [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example/com.ibi.simple_bar) example demonstrates all the required and optional files in an extension, and how those files are typically laid out.
 
@@ -24,13 +24,36 @@ The [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_b
 
 - Additional folders for external 'css' and 'lib' resources (all optional).  If your extension uses any additional CSS or JavaScript library files, you can keep those resources organized in dedicated folders like 'css' and 'lib' as you choose.  External resources are configured and loaded inside your extension's base 'ext_id'.js file.
 
-#### Building your own
+#### Build cycle
 
-Creating an extension often involves cycles of writing, running then debugging code.  You can do this in two ways:
+Creating an extension often involves cycles of writing, running then debugging code.  There's two ways to do this:
 
-- Write your extension against WebFocus.  Begin writing your extension -> [install](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) it to WebFocus -> test & debug in WebFocus -> rewrite -> re-install, etc.  This works, but can be very slow & tedious.
+- Write your extension against WebFocus.  Begin writing your extension -> [install](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) it to WebFocus -> test & debug in WebFocus -> rewrite -> re-install -> etc.  This works, but can be rather slow & tedious.
 
-- Write your extension against the Chart Eengine inside WebFocus. WebFocus's internal Chart Engine (the actual component of WebFocus that we're extending) lives in 'tdgchart-min.js', which is typically found in C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution.  With a simple HTML template page that temporarily stands in for WebFocus, you can develop & debug your extension locally, with nothing to install or restart on each code change.  We'll use this method going forward.
+- Write your extension against the Chart Engine inside WebFocus. WebFocus's internal Chart Engine (the actual component of WebFocus that we're extending) lives in 'tdgchart-min.js', which is typically found in C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution.  With a simple HTML template page that temporarily stands in for WebFocus, you can develop & debug your extension locally; nothing to install or restart on each code change.  We'll use this method going forward.
 
-Begin by downloading a copy of the 'Simple Bar' extension example ([zip](https://github.com/ibi/wf-extensions-chart/blob/master/simple_bar%20example/simple_bar.zip?raw=true), [code](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example)).  Unzip it to C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution, so that 'local_development_template.html' and the 'com.ibi.simple_bar' folder are in the same folder as 'tdgchart-min.js'.  Then open local_development_template.html in your favorite browser.  You should see a simple HTML page with two bar charts.
+Begin by downloading a copy of the 'Simple Bar' extension example ([zip](https://github.com/ibi/wf-extensions-chart/blob/master/simple_bar%20example/simple_bar.zip?raw=true), [code](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example)).  Unzip it to C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution, so that 'local_development_template.html' and the 'com.ibi.simple_bar' folder are in the same folder as 'tdgchart-min.js'.  Then open 'local_development_template.html' in your favorite browser.  You should see a simple HTML page with two bar charts.  Open 'com.ibi.simple_bar/com.ibi.simple_bar.js' in your favorite text editor to see exactly how an extension is written.
+
+#### Extension API
+
+com.ibi.simple_bar.js includes examples of everything that the chart extension API provides.  It is divided into two main parts: chart rendering and extension configuration.
+
+##### Rendering
+
+The extension API provides 3 'entry points' that you can use as needed by defining your own JS function callbacks:
+
+- initCallback(successCallback, config): (optional) Invoked by the engine exactly *once* during library load time.  This is a good spot to add any 'document.onload' type of initialization code.  Your callback is passed a 'successCallback', which you *must* invoke with 'true' if your initialization code succeeded or 'false' if something went wrong.  If you call 'successCallback(false)', no further interaction with your extension will occur and your extension will render as an empty page.
+
+- preRenderCallback(config): (optional) Invoked each time your extension is to be rendered, as the *very first* step in the overall rendering process.  This is a good spot to examine and tweak / override any internal chart properties that will affect the subsequent render.
+
+- renderCallback(config): (required) The workhorse - this is where you add all the code that will actually draw your chart.
+
+Each of the three entry point callbacks are passed a 'config' object, which contains a bunch of useful properties: 
+
+    {
+    }
+
+
+##### Configuration
+
 
