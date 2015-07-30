@@ -90,6 +90,10 @@ The last step: register your extension with the WebFocus extenion API.  Simply c
 
     tdgchart.extensionManager.register(config);
 
-#### Building your own extension
+#### Build your own
 
-hello
+The easiest way to build your own extension is to clone com.ibi.simple_bar, then rename it. Assume the new extension's ID is `com.foo.bar`:
+
+- Rename root folder to `com.foo.bar`.  Rename `com.ibi.simple_bar.js` to `com.foo.bar.js`.
+
+- in `com.foo.bar.js`, delete the inner content of the three callback functions.
