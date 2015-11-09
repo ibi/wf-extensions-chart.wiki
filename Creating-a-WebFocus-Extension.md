@@ -92,7 +92,7 @@ The last step: register your extension with the WebFocus extenion API.  Simply c
 
 ##### WebFocus Interface Configuration (properties.json)
 
-The WebFocus configuration lives inside a dedicated file which must be named `properties.json`.  This file is required.
+The WebFocus configuration lives inside a dedicated and required file which must be named `properties.json`.  This file is required.  Please see the [detailed documentation](https://github.com/ibi/wf-extensions-chart/wiki/Extension-Configuration-with-properties.json) for this file's structure.
 
 #### Build your own
 
