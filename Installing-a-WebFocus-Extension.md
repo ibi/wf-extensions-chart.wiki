@@ -1,14 +1,22 @@
 ## Installing a WebFocus Extension
 
-1 Copy the entire extension folder to C:\ibi\WebFOCUS82\config\web_resource\extensions, so that the extension folder is a child folder.
+1 Find the 'extensions' folder for your local WebFocus installation.  This is typically C:\ibi\WebFOCUS82\config\web_resource\extensions.
+
+2 On the WebFocus Extension section of [IBI's GitHub page](https://github.com/ibi/wf-extensions-chart) there is a list of currently supported extensions. Click the extension you want to install, then right click on the com.ibi.XYZ.zip file and choose 'Save link as...'
+
+3 Unzip the downloaded zip file to WebFocus's 'extensions' folder.  This should create config\web_resource\extensions\com.ibi.xyz
   
-2 Edit C:\ibi\WebFOCUS82\config\web_resource\extensions\tdgextensionlist.json. Add in the name of each extension you want to use. For example: 
+4 Edit config\web_resource\extensions\html5chart_extensions.json. Create a new line for the new extension in the form:
+
+    "com.ibi.abc": {"enabled": true}
+
+An example html5chart_extensions.json
   
     // Copyright 1996-2015 Information Builders, Inc. All rights reserved.
     {
-        "com.ibi.simple_bar": "extensions/com.ibi.simple_bar",
-        "com.ibi.liquid_gauge": "extensions/com.ibi.liquid_gauge",
-        "com.ibi.sankey": "extensions/com.ibi.sankey"
+        "com.ibi.simple_bar": {enabled: true},
+        "com.ibi.liquid_gauge": {enabled: false},
+        "com.ibi.sankey": {enabled: true}
     }
     
-3 Recycle Tomcat
+3 In the WebFocus 'Administration Console', click 'Clear cache'.  This will force WebFocus to reload all extensions.
