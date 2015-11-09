@@ -12,9 +12,9 @@
   
 4. Edit config\web_resource\extensions\html5chart_extensions.json. Create a new line for the new extension in the form:
 
-    "com.ibi.abc": {"enabled": true},
+        "com.ibi.abc": {"enabled": true},
 
-An example html5chart_extensions.json:
+    An example html5chart_extensions.json:
   
         // Copyright 1996-2015 Information Builders, Inc. All rights reserved.
         {
