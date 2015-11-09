@@ -18,9 +18,9 @@ The [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_b
 
 - The entire extension lives in a folder named after `ext_id`.
 
-- The core of the extension lives in a file `ext_id`.js.  This file includes code to render the extension, and code to configure and register the extension with WebFocus.
+- The core of the extension lives in a file `ext_id`.js.  This file includes code to render the extension as a new chart type within WebFocus.
 
-- properties.json includes a list of all properties you wish to expose to end users, so they can customize your extension's behavior.  This file is required, but can be left as an empty object `{}` if your extension has no properties.
+- `properties.json` configures your extension to run within WebFocus.  This file includes all the meta-data needed to include your extension in the WebFocus user interface, as well as a list of all properties you wish to expose to end users, so they can customize your extension's behavior.
 
 - Additional folders for external 'css' and 'lib' resources (all optional).  If your extension uses any additional CSS or JavaScript library files, you can keep those resources organized in dedicated folders like 'css' and 'lib' as you choose.  External resources are configured and loaded inside your extension's base `ext_id`.js file.
 
@@ -34,13 +34,11 @@ Creating an extension often involves cycles of writing, running then debugging c
 
 Begin by downloading a copy of the 'Simple Bar' extension example ([zip](https://github.com/ibi/wf-extensions-chart/blob/master/simple_bar%20example/simple_bar.zip?raw=true), [code](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example)).  Unzip it to `C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution`, so that `local_development_template.html` and the `com.ibi.simple_bar` folder are in the same folder as `tdgchart-min.js`.  Then open `local_development_template.html` in your favorite browser.  You should see a simple HTML page with two bar charts.  Open `com.ibi.simple_bar/com.ibi.simple_bar.js` in your favorite text editor to see exactly how an extension is written.
 
-#### Extension API
+#### Extension Rendering API
 
 com.ibi.simple_bar.js includes examples of everything that the chart extension API provides.  It is divided into two main parts: chart rendering and extension configuration.
 
-##### Rendering
-
-The extension API provides 3 'entry points' that you can use as needed by defining your own JS function callbacks:
+The extension API provides 3 'entry points' that you can use as needed to render your extension.  Each entry point is simply a JS function callback that you write:
 
 - `initCallback(successCallback, config)`: (optional) Invoked by the engine exactly *once* during library load time.  This is a good spot to add any 'document.onload' type of initialization code.  Your callback is passed a `successCallback`, which you *must* invoke with `true` if your initialization code succeeded or `false` if something went wrong.  If you call `successCallback(false)`, no further interaction with your extension will occur and your extension will render as an empty page.
 
@@ -65,16 +63,18 @@ Each of the three entry point callbacks are passed a `config` object, which cont
       rootContainer: DOM node containing the specific chart engine instance being rendered.
     }
 
-##### Configuration
+#### Extension Configuration
 
-Config is easy: create a `config` object with all the info unique to your extension, then tell the extension API about your extension.
+Extension configuration is split into two parts: one part which interacts with the chart engine and chart canvas inside WebFocus, and one part which interacts with the rest of the WebFocus interface, namely the chart type picker and chart data buckets.
 
-`config` is straightforward. Required properties are 'id', 'name', 'description' and 'renderCallback':
+##### Chart Engine Configuration
+
+The chart engine configuration lives inside the same `ext_id`.js file used for chart rendering.  Config is easy: create a `config` object with all the info unique to your extension, then tell the extension API about your extension.
+
+The `config` object is straightforward. Required properties are 'id', 'name', 'description' and 'renderCallback':
 
 	var config = {
 		id: 'com.ibi.simple_bar',     // string that uniquely identifies this extension
-		name: 'My Simple Bar Chart',  // colloquial name for your chart - might be used in some extension list UI
-		description: 'A sentence or two that describe the extension',  // description useful for a UI tooltip or similar
 		containerType: 'svg',  // either 'html' or 'svg' (default)
 		initCallback: initCallback,  // Refers to your init callback fn (optional)
 		preRenderCallback: preRenderCallback,  // Refers to your preRender callback fn (optional)
@@ -89,6 +89,10 @@ Config is easy: create a `config` object with all the info unique to your extens
 The last step: register your extension with the WebFocus extenion API.  Simply call:
 
     tdgchart.extensionManager.register(config);
+
+##### WebFocus Interface Configuration (properties.json)
+
+The WebFocus configuration lives inside a dedicated file which must be named `properties.json`.  This file is required.
 
 #### Build your own
 
