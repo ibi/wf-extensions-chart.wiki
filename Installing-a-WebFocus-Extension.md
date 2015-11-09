@@ -8,9 +8,9 @@
 
 3. Unzip the downloaded zip file into WebFocus's 'extensions' folder.  This should create (for example)
 
-        c:\ibi\WebFOCUS82\config\web_resource\extensions\com.ibi.xyz
+        C:\ibi\WebFOCUS82\config\web_resource\extensions\com.ibi.xyz
   
-4. Edit config\web_resource\extensions\html5chart_extensions.json. Create a new line for the new extension in the form:
+4. Edit C:\ibi\WebFOCUS82\config\web_resource\extensions\html5chart_extensions.json. Create a new line for the new extension in the form:
 
         "com.ibi.abc": {"enabled": true},
 
