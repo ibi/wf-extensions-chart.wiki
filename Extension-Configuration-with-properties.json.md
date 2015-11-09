@@ -1,52 +1,55 @@
-Each extension must include a `properties.json` file, which defines the information needed by WebFocus when drawing its user interface.  `properties.json` is in a human readable JSON format, and is pretty self-explanatory:
+Each extension must include a `properties.json` file, which defines the information needed by WebFocus when drawing its user interface.  This file is in a human readable JSON format, and is pretty self-explanatory.
+
+Here is the complete `properties.json` from the [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example) demo extension. Details on each block are below:
 
 	{
+		// Define some general extension configuration options
 		"info": {
-			"version": 1.0,
-			"implements_api_version": 1.0,
+			"version": "1.0",  // version number of your extension.
+			"implements_api_version": "1.0",  // version number of the WebFocus API used by your extension.
 			"author": "Information Builders",
 			"copyright": "Information Builders Inc.",
 			"url": "https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example",
 			"icons": {
-				"medium": "icons/medium.png"
+				"medium": "icons/medium.png"  // Reference to an image in the extension, used in the WF chart picker
 			}
 		},
 		
+		// Define any properties of your extension that end user may want to change.  
 		"properties": {
-			"chartHeadroom": 50
+			"exampleProperty": 50
 		},
 		
+		// Define the possible values for each property in 'properties'.
 		"propertyAnnotations": {
-			"chartHeadroom": "number"
+			"exampleProperty": "number"
 		},
-		
+
+		// Define the available data buckets drawn in WF's 'Query' data bucket tree.  
 		"dataBuckets":  {
 		
+			// Choose whether or not to reuse existing WF data buckets.  All optional.
 			"tooltip": false,
 			"matrix": false,
 			"data_page": false,
 			"series_break": true,
 
+			// Define your own custom data buckets.  Optional
 			"buckets": [
 				{
 					"id": "value",
 					"type": "measure",
-					"count": {
-						"min": 1,
-						"max": 5
-					}
+					"count": {"min": 1, "max": 5}
 				},
 				{
 					"id": "labels",
 					"type": "dimension",
-					"count": {
-						"min": 1,
-						"max": 5
-					}
+					"count": {"min": 1, "max": 5}
 				}
 			]
 		},
 
+		// Define the set of labels used in the WF interface for buckets and chart type picker.
 		"translations": {
 			"en": {
 				"name": "My Simple Bar Chart",
@@ -69,3 +72,39 @@ Each extension must include a `properties.json` file, which defines the informat
 			}
 		}
 	}
+
+##### info
+
+The `info` block defines several general purpose configuration options.  The only required property is `implements_api_version`, which should match the WebFocus Extension API version your extension was written against.  At this time, the most recent API version is "1.0".
+
+##### properties and propertyAnnotations
+
+The `properties` and `propertyAnnotations` blocks are used to define any properties of your extension that the end user may want to change.  These properties are exposed to end users via the `GRAPH_JS` blocks in a FEX. For example, to set the `exampleProperty` property of the `com.ibi.simple_bar` extension, a user would include this in their FEX:
+
+	*GRAPH_JS_FINAL
+		"extensions": {
+			"com.ibi.simple_bar": {
+				"exampleProperty": "HELLO!"
+			}
+		}
+	*END
+
+`propertyAnnotations` is used internally to validate the content of `properties`. Everything in `properties` must appear in `propertyAnnotations`.  The possible types of any non-object (leaf) property in `properties` must be notated as one of `"str"`, `"bool"` or `"number"`.  More annotation options are available, but beyond the scope of this page.
+
+##### dataBuckets
+
+`dataBuckets` defines the set of data buckets that appear in WF's 'Query' bucket pane.  At least one bucket must be defined for an extension to be useful.  
+
+You can reuse WF's existing `tooltip`, `matrix`, `data_page` and `series_break` buckets by setting the associated property `true`.  
+
+Each entry in `buckets` defines one custom data bucket.  Each custom bucket requires:
+
+- `id`: corresponds exactly to the dataArrayMap and data properties your chart's render function will receive.  
+
+- `type`: define what type of data field this bucket accepts.  One of `"measure"`, `"dimension"` or `"both"`.
+
+- `count`: count.min & count.max define the minimum and maximum number of fields this bucket can accept.  A minimum of `0` means this bucket is optional.
+
+##### translations
+
+Every label drawn in the WF interface must include translations in various languages. The `translations` is where an extension defines these labels.  The `translation` object has one property for each language the extension supports, keyed by ISO-639 two letter locale strings.
