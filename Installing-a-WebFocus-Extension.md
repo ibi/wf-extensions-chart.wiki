@@ -16,11 +16,11 @@
 
 An example html5chart_extensions.json:
   
-    // Copyright 1996-2015 Information Builders, Inc. All rights reserved.
-    {
-        "com.ibi.simple_bar": {enabled: true},
-        "com.ibi.liquid_gauge": {enabled: false},
-        "com.ibi.sankey": {enabled: true}
-    }
+        // Copyright 1996-2015 Information Builders, Inc. All rights reserved.
+        {
+            "com.ibi.simple_bar": {enabled: true},
+            "com.ibi.liquid_gauge": {enabled: false},
+            "com.ibi.sankey": {enabled: true}
+        }
     
-3 In the WebFocus 'Administration Console', click 'Clear cache'.  This will force WebFocus to reload all extensions.
+5. In the WebFocus 'Administration Console', click 'Clear cache'.  This will force WebFocus to reload all extensions.
