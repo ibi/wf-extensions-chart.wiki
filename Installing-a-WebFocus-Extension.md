@@ -4,7 +4,7 @@
  
     C:\ibi\WebFOCUS82\config\web_resource\extensions.
 
-2 The WebFocus Extension section of [IBI's GitHub page](https://github.com/ibi/wf-extensions-chart) maintains a list of publicly available & supported extensions. Click the extension you want to install, then right click on the com.ibi.XYZ.zip file and choose 'Save link as...'
+2 The WebFocus Extension section of [IBI's GitHub page](https://github.com/ibi/wf-extensions-chart) maintains a list of publicly available & supported extensions. Click the extension you want to install, then right click on the 'com.ibi.XYZ.zip' file and choose 'Save link as...'
 
 3 Unzip the downloaded zip file into WebFocus's 'extensions' folder.  This should create (for example)
 
