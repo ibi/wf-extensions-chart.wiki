@@ -14,7 +14,7 @@
 
     "com.ibi.abc": {"enabled": true},
 
-An example html5chart_extensions.json
+An example html5chart_extensions.json:
   
     // Copyright 1996-2015 Information Builders, Inc. All rights reserved.
     {
