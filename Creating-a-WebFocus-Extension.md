@@ -92,7 +92,7 @@ The last step: register your extension with the WebFocus extenion API.  Simply c
 
 ##### WebFocus Interface Configuration (properties.json)
 
-The WebFocus configuration lives inside a dedicated and required file which must be named `properties.json`.  This file is required.  Please see the [detailed documentation](https://github.com/ibi/wf-extensions-chart/wiki/Extension-Configuration-with-properties.json) for this file's structure.
+The WebFocus configuration lives inside a dedicated and required file which must be named `properties.json`.  This file is required.  See the [detailed documentation](https://github.com/ibi/wf-extensions-chart/wiki/Extension-Configuration-with-properties.json) for this file's structure.
 
 #### Build your own
 
@@ -112,7 +112,7 @@ The easiest way to build your own extension is to clone the [Simple Bar](https:/
 
 #### Chart Data and Properties
 
-A full description of the various data formats and the extension data interface is described [here](https://github.com/ibi/wf-extensions-chart/wiki/Extension-Data-Interface)
+A full description of the various data formats and the extension data interface is [described here](https://github.com/ibi/wf-extensions-chart/wiki/Extension-Data-Interface).
 
 #### Chart Extension Modules
 
