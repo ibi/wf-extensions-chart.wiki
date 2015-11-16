@@ -69,7 +69,7 @@ Extension's render callback:
     }
 ```
 
-An extension can also use buckets that are `built-in` and predefined by WebFocus.  The `series-break` built-in data bucket will break the data set up into one array for each entry in the chosen series break field:
+An extension can also use buckets that are `built-in` and predefined by WebFocus.  The `series-break` built-in data bucket will break the data set up into one array for each entry in the chosen series break field.  From the previous example, if we move the 'Country' field into the `series-break` bucket:
 
 ```
 properties.json:
@@ -87,18 +87,20 @@ WF bucket UI:
 
 Extension's render callback:
     renderConfig.data = [
-        {labels: ["Alfa Romeo", "Italy"], value: 4}, {labels: ["Audi", "Germany"], value: 4},
-        {labels: ["BMW", "Germany"], value: 5}, {labels: ["Maserati", "Italy"], value: 2},
-        {labels: ["Peugeot", "France"], value: 5}, {labels: ["Toyota", "Japan"], value: 4}
+        [{labels: "PEUGEOT", value: 5}],
+        [{labels: "ALFA ROMEO", value: 4}, {labels: "MASERATI", value: 2],
+        [{labels: "TOYOTA", value: 4}],
+        [{labels: "AUDI" ,value: 4}, {labels: "BMW", value: 5}]
     ]
     renderConfig.dataBuckets = {
-        depth: 1,
+        depth: 2,
         buckets: {
-            label: {title: ["Car", "Country"]},
+            label: {title: "Car"},
             value: {title: "Seats"}
         }
     }
 ```
 
+Note how the name of each 'Country' is no longer in the data set. That's because `series-break` uses the chart engine's 'series-dependent' properties, and the Country names are now listed in those series-dependent properties.  Each entry in the series-break field will generate a corresponding series property object in the chart engine, retrievable with `renderConfig.moonbeamInstance.getSeries(x)', where `x` is an integer for the series to be retrieved.  `getSeries` returns an object with properties like `color` and `label`, which are unique to the chosen series.
 
 If an extension uses the `matrix` built-in bucket, the data set will be nested first by the matrix `column` sub-bucket, and then nested again by the matrix `row` sub-bucket.
