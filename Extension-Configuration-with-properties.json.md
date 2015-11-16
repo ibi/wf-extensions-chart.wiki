@@ -30,8 +30,6 @@ Here is the complete `properties.json` from the [Simple Bar](https://github.com/
 		
 			// Choose whether or not to reuse existing WF data buckets.  All optional.
 			"tooltip": false,
-			"matrix": false,
-			"data_page": false,
 			"series_break": true,
 
 			// Define your own custom data buckets.  Optional
@@ -95,7 +93,7 @@ The `properties` and `propertyAnnotations` blocks are used to define any propert
 
 `dataBuckets` defines the set of data buckets that appear in WF's 'Query' bucket pane.  At least one bucket must be defined for an extension to be useful.
 
-There are two types of data buckets: `built-in` and `custom`.  Built-in buckets provide an easy way to reuse WF's existing data bucket logic.  There are currently 4 built-in buckets: `tooltip`, `matrix`, `data_page` and `series_break`.  Use any of these buckets by setting the associated `dataBuckets` property `true`.  
+There are two types of data buckets: `built-in` and `custom`.  Built-in buckets provide an easy way to reuse WF's existing data bucket logic.  There are currently 2 built-in buckets: `tooltip`, and `series_break`.  Use any of these buckets by setting the associated `dataBuckets` property `true`.  
 
 Each entry in `buckets` defines one `custom` data bucket.  Each custom bucket requires:
 
