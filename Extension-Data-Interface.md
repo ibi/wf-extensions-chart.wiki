@@ -31,8 +31,12 @@ WF bucket UI:
 
 Extension's render callback:
     renderConfig.data = [
-        {label: "BMW"}, {label: "Audi"}, {label: "Peugeot"}, 
-        {label: "Alfa Romeo}, {label: "Maserati"}, {label: "Toyota"}
+        {label: "BMW"},
+        {label: "Audi"},
+        {label: "Peugeot"}, 
+        {label: "Alfa Romeo},
+        {label: "Maserati"},
+        {label: "Toyota"}
     ]
     renderConfig.dataBuckets = {
         depth: 1, buckets: {label: {title: "Car"}}
