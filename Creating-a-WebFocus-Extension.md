@@ -112,7 +112,7 @@ The easiest way to build your own extension is to clone the [Simple Bar](https:/
 
 #### Chart Data and Properties
 
-TBD
+A full description of the various data formats and the extension data interface is described [here](https://github.com/ibi/wf-extensions-chart/wiki/Extension-Data-Interface)
 
 #### Chart Extension Modules
 
