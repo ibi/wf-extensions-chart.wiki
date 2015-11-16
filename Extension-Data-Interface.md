@@ -124,13 +124,14 @@ Similar to `series-break`, the built-in `matrix` bucket will also add more array
 
 Unlike `series-break` and `matrix`, the built in `tooltip` bucket does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
 
-#### Partial & Null data
+#### Partial & Null Data
 
 It is very common for an extension to receive less data than is ideal or expected. This happens because the end user working with an extension in WF cannot populate all of the extensions buckets immediately.  An extension must correctly handle these partial data cases, and cannot crash if one or more buckets are empty.  It is important to check `renderConfig.dataBuckets` to see which buckets have been populated, and act accordingly.
 
-Similarly, data sets are often incomplete, missing some values for a given combination of dimensions & measures.  These missing values may show up in the data set as `null` entries within an array (instead of datum objects), or they may show up as entirely empty arrays.  It is important to detect and handle these missing data cases, and render an appropriate visualization.
+Similarly, data sets are often incomplete, missing some values for a given combination of dimensions & measures.  These missing values may show up in the data set as `null` entries within an array (instead of datum objects), or they may show up as entirely empty arrays.  It is important to detect and handle these missing data cases, and render a visualization that's appropriate for such missing data.
 
+#### Incomplete Data and `noDataPreRenderCallback`
 
-
+Most extensions require some bare minimum number of populated buckets before anything can be rendered at all.  Use the `count.min` properties of each `dataBuckets.bucket` entry in `properties.json` to define these minimal requirements.  If the fields in all buckets do not meet the minimum counts, then the extension's `renderCallback` will *not* be called.  Instead, the extension's `noDataPreRenderCallback` is called.  This allows the extension to render in a special 'no data' mode: in this mode, the extension should render in grey scale, using `renderCallback.baseColor` as the main color.  This should be a very simplified, 'sample' rendering of the extension.  See the (simple_bar extension)[https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example] for an example of rendering with no data.
 
 
