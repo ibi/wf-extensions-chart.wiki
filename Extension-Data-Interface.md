@@ -80,6 +80,8 @@ Extension's render callback:
 
 #### Built-in Buckets
 
+##### `series-break`
+
 An extension can also use buckets that are built-in and predefined by WebFocus.  The `series-break` built-in data bucket will break the data set up into one array for each entry in the chosen series break field.  From the previous example, if we move the 'Country' field into the `series-break` bucket:
 
 ```
@@ -114,4 +116,21 @@ Extension's render callback:
 
 Note how the name of each 'Country' is no longer in the data set. That's because `series-break` uses the chart engine's 'series-dependent' properties, and the Country names are now listed in those series-dependent properties.  Each entry in the series-break field will generate a corresponding series property object in the chart engine, retrievable with `renderConfig.moonbeamInstance.getSeries(x)', where `x` is an integer for the series to be retrieved.  `getSeries` returns an object with properties like `color` and `label`, which are unique to the chosen series.
 
-If an extension uses the `matrix` built-in bucket, the data set will be nested first by the matrix `column` sub-bucket, and then nested again by the matrix `row` sub-bucket.
+##### `matrix`
+
+Similar to `series-break`, the built-in `matrix` bucket will also add more array dimensions to the data set.  `matrix` is broken into `column` and `row` sub-buckets.  If `column` contains a field, the overall data set will contain one additional array dimension; one array for each column.  If `row` contains a field, yet one more array dimension will be included.
+
+##### `tooltip`
+
+Unlike `series-break` and `matrix`, the built in `tooltip` bucket does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
+
+#### Partial & Null data
+
+It is very common for an extension to receive less data than is ideal or expected. This happens because the end user working with an extension in WF cannot populate all of the extensions buckets immediately.  An extension must correctly handle these partial data cases, and cannot crash if one or more buckets are empty.  It is important to check `renderConfig.dataBuckets` to see which buckets have been populated, and act accordingly.
+
+Similarly, data sets are often incomplete, missing some values for a given combination of dimensions & measures.  These missing values may show up in the data set as `null` entries within an array (instead of datum objects), or they may show up as entirely empty arrays.  It is important to detect and handle these missing data cases, and render an appropriate visualization.
+
+
+
+
+
