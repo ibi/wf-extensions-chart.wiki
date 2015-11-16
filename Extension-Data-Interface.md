@@ -15,9 +15,11 @@ Each example will show the JSON used in the `dataBuckets` block of `properties.j
 
 The data set is passed into an extension via the `data` property of the render callback's first argument, typically named `renderConfig`.  Additional information about the current set of fields in each bucket is in `renderConfig.dataBuckets`.
 
-A data set is represented in JavaScript as arrays of (potentially deeply nested arrays of) objects.  If an extension defines only `custom` buckets, the data set will be a flat array of objects.  If an extension uses some `built-in` buckets, the data set may contain deeply nested arrays of arrays.  `renderConfig.dataBuckets.depth` will be set to the number of array dimensions in the current data set.
+A data set is represented in JavaScript as arrays of (potentially deeply nested arrays of) objects.  If an extension defines only custom buckets, the data set will be a flat array of objects.  If an extension uses some built-in buckets, the data set may contain deeply nested arrays of arrays.  `renderConfig.dataBuckets.depth` will be set to the number of array dimensions in the current data set.
 
-Each innermost object within the arrays of data is called a 'datum'. Each datum object will have one property for each data bucket that contains a field.  Each property will be the `id` of a `custom` bucket, as defined in the `dataBuckets.buckets` section of `properties.json`.  The type of values of these properties depend on the bucket type: `dimension` buckets have string values while `measure` buckets have numeric values. eg: 
+#### Custom Buckets
+
+Each innermost object within the arrays of data is called a 'datum'. Each datum object will have one property for each data bucket that contains a field.  Each property will be the `id` of a custom bucket, as defined in the `dataBuckets.buckets` section of `properties.json`.  The type of values of these properties depend on the bucket type: `dimension` buckets have string values while `measure` buckets have numeric values. eg: 
 
 ```
 properties.json:
@@ -76,7 +78,9 @@ Extension's render callback:
     }
 ```
 
-An extension can also use buckets that are `built-in` and predefined by WebFocus.  The `series-break` built-in data bucket will break the data set up into one array for each entry in the chosen series break field.  From the previous example, if we move the 'Country' field into the `series-break` bucket:
+#### Built-in Buckets
+
+An extension can also use buckets that are built-in and predefined by WebFocus.  The `series-break` built-in data bucket will break the data set up into one array for each entry in the chosen series break field.  From the previous example, if we move the 'Country' field into the `series-break` bucket:
 
 ```
 properties.json:
