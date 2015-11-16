@@ -105,6 +105,8 @@ Each entry in `buckets` defines one custom data bucket.  Each custom bucket requ
 
 - `count`: count.min & count.max define the minimum and maximum number of fields this bucket can accept.  A minimum of `0` means this bucket is optional.
 
+See the [Extension Data Interface](https://github.com/ibi/wf-extensions-chart/wiki/Extension-Data-Interface/_edit) page for details on using these buckets and their impact on the data set passed to the extension.
+
 ##### translations
 
 Every label drawn in the WF interface must include translations in various languages. The `translations` is where an extension defines these labels.  The `translation` object has one property for each language the extension supports, keyed by ISO-639 two letter locale strings.
