@@ -130,6 +130,8 @@ TBD
 
 Unlike `series-break` and `matrix`, the built in `tooltip` bucket does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
 
+The `tooltip` bucket is useful because, in addition to including tooltip-specific data in the data set, WebFocus will also generate meaningful tooltip content for each series.  This tooltip content is the same content used for all of the built in WebFocus chart types.  Using the `tooltip` bucket means the extension does not have to figure out what ought to go into each tooltip. 
+
 #### Partial & Null Data
 
 It is very common for an extension to receive less data than is ideal or expected. This happens because the end user working with an extension in WF cannot populate all of the extensions buckets immediately.  An extension must correctly handle these partial data cases, and cannot crash if one or more buckets are empty.  It is important to check `renderConfig.dataBuckets` to see which buckets have been populated, and act accordingly.
