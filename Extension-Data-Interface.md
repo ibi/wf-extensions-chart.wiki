@@ -80,9 +80,19 @@ Extension's render callback:
 
 #### Built-in Buckets
 
-##### `series-break`
+An extension can also use buckets that are built-in and predefined by WebFocus.  These buckets will affect more than just the data set; each bucket will also set specific chart engine properties, to pass in additional information related to that bucket.  The chart properties used by each bucket are listed below.
 
-An extension can also use buckets that are built-in and predefined by WebFocus.  The `series-break` built-in data bucket will break the data set up into one array for each entry in the chosen series break field.  From the previous example, if we move the 'Country' field into the `series-break` bucket:
+##### Standard vs. Break buckets
+
+Each built in WebFocus bucket is either a 'standard' bucket or a 'break' bucket.  These two bucket types alter the data set in very different ways.  
+
+'Standard' buckets behave exactly like `custom` buckets: the data set remains a single array, and each datum object will include an additional property named after the bucket.
+
+'Break' buckets will divide up the data set into additional arrays of data.  For each break bucket used, each datum object will be 'broken' up and transformed into a full array of datum objects.  The number of datum objects in each array will remain unchanged, but the number of arrays or datum arrays will correspond to the number of entries in the break field.  Each break bucket is described in detail next.
+
+##### `series-break` break bucket
+
+The `series-break` built-in data bucket will break the data set up into one array for each entry in the series break field chosen by the user.  From the previous example, if we move the 'Country' field out of `labels` and into the `series-break` bucket:
 
 ```
 properties.json:
@@ -116,9 +126,9 @@ Extension's render callback:
 
 Note how the name of each 'Country' is no longer in the data set. That's because `series-break` uses the chart engine's 'series-dependent' properties, and the Country names are now listed in those series-dependent properties.  Each entry in the series-break field will generate a corresponding series property object in the chart engine, retrievable with `renderConfig.moonbeamInstance.getSeries(x)', where `x` is an integer for the series to be retrieved.  `getSeries` returns an object with properties like `color` and `label`, which are unique to the chosen series.
 
-##### `matrix`
+##### `matrix` break bucket
 
-Similar to `series-break`, the built-in `matrix` bucket will also add more array dimensions to the data set.  `matrix` is broken into `column` and `row` sub-buckets.  If `column` contains a field, the overall data set will contain one additional array dimension; one array for each column.  If `row` contains a field, yet one more array dimension will be included.
+Similar to `series-break`, the built-in `matrix` break bucket will also add more array dimensions to the data set.  `matrix` is broken into `column` and `row` sub-buckets.  If `column` contains a field, the overall data set will contain one additional array dimension; one array for each column.  If `row` contains a field, yet one more array dimension will be included.
 
 TBD example
 
@@ -128,7 +138,7 @@ TBD
 
 ##### `tooltip`
 
-Unlike `series-break` and `matrix`, the built in `tooltip` bucket does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
+Unlike `series-break` and `matrix`, the built in `tooltip` bucket is a standard bucket, and does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
 
 The `tooltip` bucket is useful because, in addition to including tooltip-specific data in the data set, WebFocus will also generate meaningful tooltip content for each series.  This tooltip content is the same content used for all of the built in WebFocus chart types.  Using the `tooltip` bucket means the extension does not have to figure out what ought to go into each tooltip. 
 
