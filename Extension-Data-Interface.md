@@ -130,15 +130,9 @@ Note how the name of each 'Country' is no longer in the data set. That's because
 
 Similar to `series-break`, the built-in `matrix` break bucket will also add more array dimensions to the data set.  `matrix` is broken into `column` and `row` sub-buckets.  If `column` contains a field, the overall data set will contain one additional array dimension; one array for each column.  If `row` contains a field, yet one more array dimension will be included.
 
-TBD example
-
-##### `data_page`
-
-TBD
-
 ##### `tooltip`
 
-Unlike `series-break` and `matrix`, the built in `tooltip` bucket is a standard bucket, and does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
+Unlike `series-break` and `matrix`, the built in `tooltip` bucket is not a break bucket, and does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
 
 The `tooltip` bucket is useful because, in addition to including tooltip-specific data in the data set, WebFocus will also generate meaningful tooltip content for each series.  This tooltip content is the same content used for all of the built in WebFocus chart types.  Using the `tooltip` bucket means the extension does not have to figure out what ought to go into each tooltip. 
 
