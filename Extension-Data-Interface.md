@@ -117,6 +117,7 @@ Extension's render callback:
     ]
     renderConfig.dataBuckets = {
         depth: 2,
+        series_break: {title: "Country"},
         buckets: {
             label: {title: "Car"},
             value: {title: "Seats"}
@@ -134,7 +135,7 @@ Similar to `series-break`, the built-in `matrix` break bucket will also add more
 
 Unlike `series-break` and `matrix`, the built in `tooltip` bucket is not a break bucket, and does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
 
-The `tooltip` bucket is useful because, in addition to including tooltip-specific data in the data set, WebFocus will also generate meaningful tooltip content for each series.  This tooltip content is the same content used for all of the built in WebFocus chart types.  Using the `tooltip` bucket means the extension does not have to figure out what ought to go into each tooltip. 
+The `tooltip` bucket is useful because, in addition to including tooltip-specific data in the data set, WebFocus will also generate meaningful tooltip content for each series.  This tooltip content is the same content used for all of the built in WebFocus chart types.  Using the `tooltip` bucket means the extension does not have to figure out what ought to go into each tooltip.
 
 #### Partial & Null Data
 
