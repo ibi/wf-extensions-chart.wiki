@@ -129,7 +129,43 @@ Note how the name of each 'Country' is no longer in the data set. That's because
 
 ##### `matrix` break bucket
 
-Similar to `series-break`, the built-in `matrix` break bucket will also add more array dimensions to the data set.  `matrix` is broken into `column` and `row` sub-buckets.  If `column` contains a field, the overall data set will contain one additional array dimension; one array for each column.  If `row` contains a field, yet one more array dimension will be included.
+Similar to `series-break`, the built-in `matrix` break bucket will also add more array dimensions to the data set.  `matrix` is broken into `column` and `row` sub-buckets.  If either the `row` or `column` buckets contain any fields, the data set will contain *two* additional dimensions of data, even if one of the matrix buckets is empty.  In other words, the data set will either contain neither row nor column data, or both row and column data, never just one or the other.  `bucket.depth` will always be at least `3`.  Eg:
+```
+properties.json:
+    dataBuckets:
+        matrix: true,
+        buckets: [
+            {id: "label", type: "dimension"},
+            {id: "value", type: "measure"}
+        ]
+
+WF bucket UI:
+    "Country" -> "matrix - row" bucket
+    "Car" -> "label" bucket
+    "Seats" -> "value" bucket
+
+Extension's render callback:
+    renderConfig.data = [
+        [ [{labels: "PEUGEOT", value: 5}] ],
+        [ [{labels: "ALFA ROMEO", value: 4}, {labels: "MASERATI", value: 2] ],
+        [ [{labels: "TOYOTA", value: 4}] ],
+        [ [{labels: "AUDI" ,value: 4}, {labels: "BMW", value: 5}] ]
+    ]
+    renderConfig.dataBuckets = {
+        depth: 3,
+        matrix: {
+            row: {title: "Country"},
+        }
+        buckets: {
+            label: {title: "Car"},
+            value: {title: "Seats"}
+        }
+    }
+```
+
+Note how there's an extra level of arrays around each top level array, with one element each.  This is because there is not fields in the `matrix - column` bucket, so each row includes just one column.  If there were a field in `matrix - column`, each of the top most arrays would contain arrays with multiple entries.
+
+Like the `series_break` case, the Country names are no longer in the data set.  Instead, they are now stored in the matrix specific block of properties.  Row labels are in `chart.matrixProperties.rowLabels.labels`, and column labels are in `chart.matrixProperties.colLabels.labels`.
 
 ##### `tooltip`
 
