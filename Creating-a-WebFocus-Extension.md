@@ -1,6 +1,6 @@
 ## Creating a WebFocus Chart Extension
 
-WebFocus now supports the ability to add new, custom chart types to its list of built in charts.  This guide walks through the structure of an extension and the steps necessary to create your own.  The guide uses the [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example) as a template to get started quickly.
+WebFocus now supports the ability to add new, custom chart types to its list of built in charts.  This guide walks through the structure of an extension and the steps necessary to create your own.  The guide uses the [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/com.ibi.simple_bar) as a template to get started quickly.
 
 #### Basics
 
@@ -10,11 +10,15 @@ The extension API includes 'modules'; blocks of features within WebFocus's chart
 
 WebFocus extensions live in the `extensions` folder under the `web_resource` folder of your WebFocus install.  This is typically `C:\ibi\WebFOCUS82\config\web_resource\extensions`.  See [Installing a WebFocus Extension](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) for details on installing an existing extension.
 
+#### Getting Started
+
+To start, download and [install](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) the [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/com.ibi.simple_bar) extension.  This should create a `com.ibi.simple_bar` folder inside WF's `extensions` folder.
+
 #### Extension Structure
 
-The [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example/com.ibi.simple_bar) example demonstrates all the required and optional files in an extension, and how those files are typically laid out.
+The [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/com.ibi.simple_bar) example demonstrates all the required and optional files in an extension, and how those files are typically laid out.
 
-- The extension's ID (`ext_id`) is a string typically in the 'com.your_company.extension_name' form.  You will see this `ext_id` often.  `ext_id` must be all lower case, and include only letters, numbers, underscore and dots.
+- The extension's ID (`ext_id`) is a string typically in the 'com.your_company.extension_name' form.  You will see this `ext_id` often.  `ext_id` must be all lower case, and can include only letters, numbers, underscore and dots.
 
 - The entire extension lives in a folder named after `ext_id`.
 
@@ -26,13 +30,11 @@ The [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_b
 
 #### Build cycle
 
-Creating an extension often involves cycles of writing, running then debugging code.  There's two ways to do this:
+Creating an extension often involves cycles of writing, running then debugging code.  Different changes require different steps to be recognized.
 
-- Write your extension against WebFocus.  Begin writing your extension -> [install](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) it to WebFocus -> test & debug in WebFocus -> rewrite -> re-install -> etc.  This works, but can be rather slow & tedious.
+When you make changes to your extension's `properties.js`, you need to clear WF's cache for those changes to be recognized.  This is done with the 'Clear cache' link in the WebFocus 'Administration Console'.
 
-- Write your extension against the Chart Engine inside WebFocus. WebFocus's internal Chart Engine (the actual component of WebFocus that we're extending) lives in `tdgchart-min.js`, which is typically found in `C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution`.  With a simple HTML template page that temporarily stands in for WebFocus, you can develop & debug your extension locally; nothing to install or restart on each code change.  We'll use this method going forward.
-
-Begin by downloading a copy of the 'Simple Bar' extension example ([zip](https://github.com/ibi/wf-extensions-chart/blob/master/simple_bar%20example/simple_bar.zip?raw=true), [code](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example)).  Unzip it to `C:\ibi\WebFOCUS82\webapps\webfocus\tdg\jschart\distribution`, so that `local_development_template.html` and the `com.ibi.simple_bar` folder are in the same folder as `tdgchart-min.js`.  Then open `local_development_template.html` in your favorite browser.  You should see a simple HTML page with two bar charts.  Open `com.ibi.simple_bar/com.ibi.simple_bar.js` in your favorite text editor to see exactly how an extension is written.
+If you change your extension's .js code (like com.ibi.simple_bar.js), you do not need to make any changes to WF, you only need to clear your own browser's cache, to ensure the new javascript file is downloaded.  The same is true if you change any additional .js files included by your extension.
 
 #### Extension Rendering API
 
