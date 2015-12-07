@@ -12,7 +12,7 @@ WebFocus extensions live in the `extensions` folder under the `web_resource` fol
 
 #### Getting Started
 
-To start, download and [install](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) the [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/com.ibi.simple_bar) extension.  This should create a `com.ibi.simple_bar` folder inside WF's `extensions` folder.
+To start, [download](https://github.com/ibi/wf-extensions-chart/blob/master/com.ibi.simple_bar/com.ibi.simple_bar.zip?raw=true) then [install](https://github.com/ibi/wf-extensions-chart/wiki/Installing-a-WebFocus-Extension) the Simple Bar extension.  This should create a `com.ibi.simple_bar` folder inside WF's `extensions` folder.
 
 #### Extension Structure
 
