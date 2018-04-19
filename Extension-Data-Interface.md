@@ -183,4 +183,42 @@ Similarly, data sets are often incomplete, missing some values for a given combi
 
 Most extensions require some bare minimum number of populated buckets before anything can be rendered at all.  Use the `count.min` properties of each `dataBuckets.bucket` entry in `properties.json` to define these minimal requirements.  If the fields in all buckets do not meet the minimum counts, then the extension's `renderCallback` will *not* be called.  Instead, the extension's `noDataPreRenderCallback` is called.  This allows the extension to render in a special 'no data' mode: in this mode, the extension should render in grey scale, using `renderCallback.baseColor` as the main color.  This should be a very simplified, 'sample' rendering of the extension.  See the [simple_bar extension](https://github.com/ibi/wf-extensions-chart/tree/master/com.ibi.simple_bar) for an example of rendering with no data.
 
+#### Data bucket field names and number formats
+
+It is now possible to retrieve the field name and number format associated with a data buck entry. This information is only accessible via the new extension API version 2. To use API 2 and get a bucket entry field name or number format, an extension must declare that it implements extension API version 2 via the 'implements_api_version' entry in properties.json's 'info' block:
+
+```
+properties.json:
+	"info": {
+		"implements_api_version": "2.0"
+	}
+```
+
+When API 2 is chosen, the content of `renderConfig.dataBuckets` will be considerably different:
+
+```
+dataBuckets: {
+	getBucket(bucketName),
+	depth: 2,
+ 	buckets: [
+		{
+			id: 'labels',
+			fields: [
+				{title: 'COUNTRY', fieldName: 'CAR.ORIGIN.COUNTRY'}
+			]
+		},
+		{
+			id: 'value',
+			fields: [
+				{title: 'SALES', fieldName: 'CAR.SALES', numberFormat: '#,###.00'},
+				{title: 'DEALER_COST', fieldName: 'CAR.BODY.DEALER_COST', numberFormat: '#,###'}
+			]
+		}
+	]
+}
+```
+
+That is, `dataBuckets.buckets` is now an array instead of an object.  Each entry in this array represents the content of one data bucket; the `id` property tells you which bucket this is, and the `fields` array tells you how many entries there are in this bucket and their unique information (title, field names, number format).
+
+`dataBuckets` also includes a useful method `getBucket(bucketName)`; pass it the name of a bucket and it will return that bucket's content for you.  This saves you having to walk the `dataBuckets.bucket` array searching for a bucket.
 
