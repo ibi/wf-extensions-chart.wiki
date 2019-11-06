@@ -88,6 +88,24 @@ The `config` object is straightforward. Required properties are 'id', 'name', 'd
 		modules: // More on this later
 	}
 
+To reference JavaScript libraries included with the extension API, reference it in the resources.script block within the config object. If different versions of this library are available, you can reference a specific version of the library using the optional version and minified properties, or reference it generically, in which case the most recent version of the library will be used.
+
+For example, use:
+
+	resources: {script: [{name: 'd3', version: '2.10.3'}, 'minified': 'src']},
+
+To load a very specific version of d3, in this case, the uncompressed version of d3 2.10.3. Set the minified property to 'min' to reference d3.min.js.
+	
+	resources: {script: [{name: 'd3', version: '2'}]},
+
+To load any d3 version 2.
+
+	resources: {script: [{name: 'd3'}]},
+
+To load the most recent version of d3. 
+
+D3 versions 4.12.0, 3.5.17, and 2.10.3 are available for reference in this way via the extension API. jQuery version 3.2.1 can be referenced by setting the name property to 'jquery'.
+
 The last step: register your extension with the WebFocus extenion API.  Simply call:
 
     tdgchart.extensionManager.register(config);
