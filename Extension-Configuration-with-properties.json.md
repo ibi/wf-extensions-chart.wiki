@@ -89,7 +89,16 @@ The `properties` and `propertyAnnotations` blocks are used to define any propert
 
 `propertyAnnotations` is used internally to validate the content of `properties`. Everything in `properties` must appear in `propertyAnnotations`.  The possible types of any non-object (leaf) property in `properties` must be notated as one of `"str"`, `"bool"`, `"color"`, or `"number"`.  More annotation options are available, but beyond the scope of this page.
 
-The value for each property in the `"propertyAnnotations"` block determines the type of control that appears in the Extension properties panel in WebFOCUS Designer. This can be set directly as a property value, or by setting the `"typeAnnotation"` property within it, allowing you to specify additional properties for the control. By default, a value of `"str"` creates a text box, `"bool"` creates a check box, `"color"` creates a color picker, and `"number"` creates a spinner. When the `"typeAnnotation"` is `"str"`, you can provide an array of values in the `"stringValues"` property to create a drop-down list with those values. When the `"typeAnnotation"` is `"number"`, the default spinner step is 1, with no maximum or minimum value. Use the `"numericRange"` property to set the minimum and maximum value as an array (for example `[0,100]`), and use the `"numericStep"` property to set the interval between each value.  When both of these properties are set, the default control is a slider. Use the property setting `"uiType": "spinner"` to specify to use a spinner instead.
+The value for each property in the `"propertyAnnotations"` block determines the type of control that appears in the Extension properties panel in WebFOCUS Designer. This can be set directly as a property value, or by setting the `"typeAnnotation"` property within it, allowing you to specify additional properties for the control. By default, a value of `"str"` creates a text box, `"bool"` creates a check box, `"color"` creates a color picker, and `"number"` creates a spinner. 
+
+When the `"typeAnnotation"` is `"str"`, you can provide an array of values in the `"stringValues"` property to create a drop-down list with those values. When the `"typeAnnotation"` is `"number"`, the default spinner step is 1, with no maximum or minimum value. Use the `"numericRange"` property to set the minimum and maximum value as an array (for example `[0,100]`), and use the `"numericStep"` property to set the interval between each value.  When both of these properties are set, the default control is a slider. Use the property setting `"uiType": "spinner"` to specify to use a spinner instead. For example, the following set of properties in the `"propertyAnnotations"` block creates a control to set the padding to a value from 0 to 1 using a spinner with step increments of 0.05.
+
+	"padding": {
+		"typeAnnotation": "number",
+		"numericRange": [0,1],
+		"numericStep": 0.05,
+		"uiType": "spinner"
+	},
 
 ##### dataBuckets
 
