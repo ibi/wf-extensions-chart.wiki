@@ -88,7 +88,7 @@ The `config` object is straightforward. Required properties are 'id', 'name', 'd
 		modules: // More on this later
 	}
 
-To reference JavaScript libraries included with the extension API, reference it in the resources.script block within the config object. If different versions of this library are available, you can reference a specific version of the library using the optional version and minified properties, or reference it with just the name property, in which case the most recent included version of the library will be used. Currently, this is d3 version 5.12.0.
+To reference JavaScript libraries included with the extension API, reference it in the resources.script block within the config object. If different versions of this library are available, you can reference a specific version of the library using the optional version and minified properties, or reference it with just the name property, in which case the most recent included version of the library will be used. Currently, this is d3 version 5.16.0.
 
 For example, use:
 
