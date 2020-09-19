@@ -87,7 +87,13 @@ The `properties` and `propertyAnnotations` blocks are used to define any propert
 		}
 	*END
 
-`propertyAnnotations` is used internally to validate the content of `properties`. Everything in `properties` must appear in `propertyAnnotations`.  The possible types of any non-object (leaf) property in `properties` must be notated as one of `"str"`, `"bool"`, `"color"`, or `"number"`.  More annotation options are available, but beyond the scope of this page.
+`propertyAnnotations` is used internally to validate the content of `properties`. Everything in `properties` must appear in `propertyAnnotations`.  The possible types of any non-object (leaf) property in `properties` must be notated as one of:
+* `"str"`,  
+* `"bool"`, 
+* `"color"`, 
+* `"number"`.  
+
+More annotation options are available, but beyond the scope of this page.
 
 The value for each property in the `"propertyAnnotations"` block determines the type of control that appears in the Extension properties panel in WebFOCUS Designer. This can be set directly as a property value, or by setting the `"typeAnnotation"` property within it, allowing you to specify additional properties for the control. By default, a value of `"str"` creates a text box, `"bool"` creates a check box, `"color"` creates a color picker, and `"number"` creates a spinner. 
 
