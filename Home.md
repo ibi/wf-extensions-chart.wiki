@@ -14,4 +14,4 @@ If you are new to building extensions, it is recommended to start with the follo
 
    https://github.com/ibi/wf-extension-tutorial
 
-Additional resources can be found the right nav of this Wiki.
+Additional resources can be found in the right nav of this Wiki.
