@@ -12,6 +12,6 @@ If you are new to building extensions, it is recommended to start with the follo
 
 3. Once you are familiar with those, start with this tutorial and project:
 
-https://github.com/ibi/wf-extension-tutorial
+   https://github.com/ibi/wf-extension-tutorial
 
 Additional resources can be found the right nav of this Wiki.
