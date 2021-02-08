@@ -106,7 +106,7 @@ When the `"typeAnnotation"` is `"str"`, you can provide an array of values in th
 		"uiType": "spinner"
 	},
 
-Two other properties allow you to determine how the properties of the chart are presented in WebFOCUS Designer. Use the property setting `"private": true` to hide a property that you do not want users to see or be able to modify from the WebFOCUS Designer Extension properties window. The following syntax example hides the `"language"` property from the Extension properties window in WebFOCUS Designer.
+Two other properties allow you to determine how the properties of the chart extension are presented in WebFOCUS Designer. Use the property setting `"private": true` to hide a property that you do not want users to see or be able to modify from the WebFOCUS Designer Extension properties window. The following syntax example hides the `"language"` property from the Extension properties window in WebFOCUS Designer.
 
 	"propertyAnnotations": {
 		"language": {
