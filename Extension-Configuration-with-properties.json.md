@@ -106,7 +106,7 @@ When the `"typeAnnotation"` is `"str"`, you can provide an array of values in th
 		"uiType": "spinner"
 	},
 
-Two other properties allow you to determine how the properties of the chart extension are presented in WebFOCUS Designer. Use the property setting `"private": true` to hide a property that you do not want users to see or be able to modify from the WebFOCUS Designer Extension properties window. The following syntax example hides the `"language"` property from the Extension properties window in WebFOCUS Designer.
+Two other settings allow you to determine the order and visibility of the chart extension properties as presented in WebFOCUS Designer. Use the property setting `"private": true` to hide a property that you do not want users to see or be able to modify from the WebFOCUS Designer Extension properties window. The following syntax example hides the `"language"` property from the Extension properties window in WebFOCUS Designer.
 
 	"propertyAnnotations": {
 		"language": {
@@ -114,7 +114,27 @@ Two other properties allow you to determine how the properties of the chart exte
 			"private": true
 			},     
 
-You can also set the order in which the properties of a chart extension appear. Use an integer as the value for the `"displayOrder"` property to set the position in which it should appear in the list of properties in the Extension properties window in WebFOCUS Designer. A lower `"displayOrder"` value generates a higher placement in the list.  For example, a property with a `"displayOrder"` of 0 will appear above a property with a `"displayOrder"` of 1.
+You can also set the order in which the properties of a chart extension appear. Use an integer as the value for the `"displayOrder"` property to set the position in which it should appear in the list of properties in the Extension properties window in WebFOCUS Designer. A lower `"displayOrder"` value generates a higher placement in the list.  For example, a property with a `"displayOrder"` of 0 will appear above a property with a `"displayOrder"` of 1. The following syntax example from the properties.json files shows property annotations for four properties. Because of their respective `"displayOrder"` values, the `"circleColor"` property will display first in the Extension properties window because it has the lowest `"displayOrder"`, followed by the `"circleThickness"` property and the `"waveCount"` property.  The `"circleFillGap"` property is hidden because it is set to private.
+
+	"propertyAnnotations": {
+		"circleThickness": {
+			"typeAnnotation": "number",
+			"displayOrder": 1	
+				},
+		"circleFillGap": {
+			"typeAnnotation": "number",
+			"displayOrder": 3,
+			"private": true
+				},
+		"circleColor": {
+			"typeAnnotation": "color",
+			"displayOrder": 0
+				},
+		"waveCount": {
+			"typeAnnotation": "number",
+			"displayOrder": 2
+				}
+			}
 
 ##### dataBuckets
 
