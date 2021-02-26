@@ -127,7 +127,7 @@ You can also set the order in which the properties of a chart extension appear. 
 			"private": true
 				},
 		"circleColor": {
-			"typeAnnotation": "color",
+			"typeAnnotation": "str",
 			"displayOrder": 0
 				},
 		"waveCount": {
@@ -135,6 +135,10 @@ You can also set the order in which the properties of a chart extension appear. 
 			"displayOrder": 2
 				}
 			}
+
+When editing the properties of a liquid gauge in WebFOCUS Designer, the properties are ordered and displayed or hidden based on the `"displayOrder"` and `"private"` settings, as shown in the following image.
+
+![Liquid gauge properties ordered. The circleFillGap property is hidden due to being private.](https://webfocusinfocenter.informationbuilders.com/wfdesigner/images/liquid_gauge_props.jpg)
 
 ##### dataBuckets
 
