@@ -128,6 +128,8 @@ The easiest way to build your own extension is to clone the [Simple Bar](https:/
 
 - Add any external resources you need to `lib` & `css`, and load them by setting `config.resources` in `com.foo.bar.js`.
 
+-- **Note:** When applying built-in styling to your extension using CSS files, make sure that they do not use selectors with very low specificity, such as at the body level, since these may override styling in the Designer interface or other contexts where the extension is loaded.
+
 - Implement `renderCallback` in `com.foo.bar.js` to draw your extension.
 
 #### Chart Data and Properties
