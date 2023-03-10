@@ -1,4 +1,4 @@
-Each extension must include a `properties.json` file, which defines the information needed by WebFocus when drawing its user interface.  This file is in a human readable JSON format, and is pretty self-explanatory.
+Each extension must include a `properties.json` file, which defines the information needed by WebFOCUS<sup>®</sup> when drawing its user interface.  This file is in a human readable JSON format, and is pretty self-explanatory.
 
 Here is the complete `properties.json` from the [Simple Bar](https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example) demo extension. Details on each block are below:
 
@@ -6,7 +6,7 @@ Here is the complete `properties.json` from the [Simple Bar](https://github.com/
 		// Define some general extension configuration options
 		"info": {
 			"version": "1.0",  // version number of your extension.
-			"implements_api_version": "1.0",  // version number of the WebFocus API used by your extension.
+			"implements_api_version": "1.0",  // version number of the WebFocus(R) API used by your extension.
 			"author": "Information Builders",
 			"copyright": "Information Builders Inc.",
 			"url": "https://github.com/ibi/wf-extensions-chart/tree/master/simple_bar%20example",
@@ -73,7 +73,7 @@ Here is the complete `properties.json` from the [Simple Bar](https://github.com/
 
 ##### info
 
-The `info` block defines several general purpose configuration options.  The only required property is `implements_api_version`, which should match the WebFocus Extension API version your extension was written against.  At this time, the most recent API version is "1.0".
+The `info` block defines several general purpose configuration options.  The only required property is `implements_api_version`, which should match the WebFOCUS<sup>®</sup> Extension API version your extension was written against.  At this time, the most recent API version is "1.0".
 
 ##### properties and propertyAnnotations
 
@@ -95,7 +95,7 @@ The `properties` and `propertyAnnotations` blocks are used to define any propert
 
 More annotation options are available, but beyond the scope of this page.
 
-The value for each property in the `"propertyAnnotations"` block determines the type of control that appears in the Extension properties panel in WebFOCUS Designer. This can be set directly as a property value, or by setting the `"typeAnnotation"` property within it, allowing you to specify additional properties for the control. By default, a value of `"str"` creates a text box, `"bool"` creates a check box, `"color"` creates a color picker, and `"number"` creates a spinner. 
+The value for each property in the `"propertyAnnotations"` block determines the type of control that appears in the Extension properties panel in WebFOCUS<sup>®</sup> Designer. This can be set directly as a property value, or by setting the `"typeAnnotation"` property within it, allowing you to specify additional properties for the control. By default, a value of `"str"` creates a text box, `"bool"` creates a check box, `"color"` creates a color picker, and `"number"` creates a spinner. 
 
 When the `"typeAnnotation"` is `"str"`, you can provide an array of values in the `"stringValues"` property to create a drop-down list with those values. When the `"typeAnnotation"` is `"number"`, the default spinner step is 1, with no maximum or minimum value. Use the `"numericRange"` property to set the minimum and maximum value as an array (for example `[0,100]`), and use the `"numericStep"` property to set the interval between each value.  When both of these properties are set, the default control is a slider. Use the property setting `"uiType": "spinner"` to specify to use a spinner instead. For example, the following set of properties in the `"propertyAnnotations"` block creates a control to set the padding to a value from 0 to 1 using a spinner with step increments of 0.05.
 
@@ -106,7 +106,7 @@ When the `"typeAnnotation"` is `"str"`, you can provide an array of values in th
 		"uiType": "spinner"
 	},
 
-Two other settings allow you to determine the order and visibility of the chart extension properties as presented in WebFOCUS Designer. Use the property setting `"private": true` to hide a property that you do not want users to see or be able to modify from the WebFOCUS Designer Extension properties window. The following syntax example hides the `"language"` property from the Extension properties window in WebFOCUS Designer.
+Two other settings allow you to determine the order and visibility of the chart extension properties as presented in WebFOCUS<sup>®</sup> Designer. Use the property setting `"private": true` to hide a property that you do not want users to see or be able to modify from the WebFOCUS<sup>®</sup> Designer Extension properties window. The following syntax example hides the `"language"` property from the Extension properties window in WebFOCUS<sup>®</sup> Designer.
 
 	"propertyAnnotations": {
 		"language": {
@@ -114,7 +114,7 @@ Two other settings allow you to determine the order and visibility of the chart 
 			"private": true
 			},     
 
-You can also set the order in which the properties of a chart extension appear. Use an integer as the value for the `"displayOrder"` property to set the position in which it should appear in the list of properties in the Extension properties window in WebFOCUS Designer. A lower `"displayOrder"` value generates a higher placement in the list.  For example, a property with a `"displayOrder"` of 0 will appear above a property with a `"displayOrder"` of 1. The following syntax example from the properties.json files shows property annotations for four properties. Because of their respective `"displayOrder"` values, the `"circleColor"` property will display first in the Extension properties window because it has the lowest `"displayOrder"`, followed by the `"circleThickness"` property and the `"waveCount"` property.  The `"circleFillGap"` property is hidden because it is set to private.
+You can also set the order in which the properties of a chart extension appear. Use an integer as the value for the `"displayOrder"` property to set the position in which it should appear in the list of properties in the Extension properties window in WebFOCUS<sup>®</sup> Designer. A lower `"displayOrder"` value generates a higher placement in the list.  For example, a property with a `"displayOrder"` of 0 will appear above a property with a `"displayOrder"` of 1. The following syntax example from the properties.json files shows property annotations for four properties. Because of their respective `"displayOrder"` values, the `"circleColor"` property will display first in the Extension properties window because it has the lowest `"displayOrder"`, followed by the `"circleThickness"` property and the `"waveCount"` property.  The `"circleFillGap"` property is hidden because it is set to private.
 
 	"propertyAnnotations": {
 		"circleThickness": {
@@ -136,7 +136,7 @@ You can also set the order in which the properties of a chart extension appear. 
 				}
 			}
 
-When editing the properties of a liquid gauge in WebFOCUS Designer, the properties are ordered and displayed or hidden based on the `"displayOrder"` and `"private"` settings, as shown in the following image.
+When editing the properties of a liquid gauge in WebFOCUS<sup>®</sup> Designer, the properties are ordered and displayed or hidden based on the `"displayOrder"` and `"private"` settings, as shown in the following image.
 
 ![Liquid gauge properties ordered. The circleFillGap property is hidden due to being private.](https://webfocusinfocenter.informationbuilders.com/wfdesigner/images/liquid_gauge_props.jpg)
 
