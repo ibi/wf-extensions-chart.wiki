@@ -2,7 +2,7 @@
 
 1. Find the 'extensions' folder for your local WebFOCUS<sup>®</sup> installation.  This is typically
  
-        C:\ibi\WebFOCUS82\config\web_resource\extensions
+        C:\ibi\WebFOCUS92\config\web_resource\extensions
 
 2. The WebFOCUS<sup>®</sup> Extension section of [ibi™'s GitHub page](https://github.com/ibi/wf-extensions-chart) maintains a list of publicly available & supported extensions. Click on the extension you want to install, click on the 'com.ibi.XYZ.zip' file, then click 'Download'.
 
