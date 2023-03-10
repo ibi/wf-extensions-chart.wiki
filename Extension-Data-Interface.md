@@ -80,11 +80,11 @@ Extension's render callback:
 
 #### Built-in Buckets
 
-An extension can also use buckets that are built-in and predefined by WebFocus.  These buckets will affect more than just the data set; each bucket will also set specific chart engine properties, to pass in additional information related to that bucket.  The chart properties used by each bucket are listed below.
+An extension can also use buckets that are built-in and predefined by WebFOCUS<sup>®</sup>.  These buckets will affect more than just the data set; each bucket will also set specific chart engine properties, to pass in additional information related to that bucket.  The chart properties used by each bucket are listed below.
 
 ##### Standard vs. Break buckets
 
-Each built in WebFocus bucket is either a 'standard' bucket or a 'break' bucket.  These two bucket types alter the data set in very different ways.  
+Each built in WebFOCUS<sup>®</sup> bucket is either a 'standard' bucket or a 'break' bucket.  These two bucket types alter the data set in very different ways.  
 
 'Standard' buckets behave exactly like `custom` buckets: the data set remains a single array, and each datum object will include an additional property named after the bucket.
 
@@ -171,7 +171,7 @@ Like the `series_break` case, the Country names are no longer in the data set.  
 
 Unlike `series-break` and `matrix`, the built in `tooltip` bucket is not a break bucket, and does not add any additional array dimensions to the data set.  Instead, `tooltip` behaves just like a custom bucket: each inner datum object will contain a property named `tooltip`, with a value of type string for dimensions, number for measures and an array of values for multiple fields in the bucket.
 
-The `tooltip` bucket is useful because, in addition to including tooltip-specific data in the data set, WebFocus will also generate meaningful tooltip content for each series.  This tooltip content is the same content used for all of the built in WebFocus chart types.  Using the `tooltip` bucket means the extension does not have to figure out what ought to go into each tooltip.
+The `tooltip` bucket is useful because, in addition to including tooltip-specific data in the data set, WebFOCUS<sup>®</sup> will also generate meaningful tooltip content for each series.  This tooltip content is the same content used for all of the built in WebFOCUS<sup>®</sup> chart types.  Using the `tooltip` bucket means the extension does not have to figure out what ought to go into each tooltip.
 
 #### Partial & Null Data
 
